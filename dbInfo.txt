@@ -1,0 +1,157 @@
+{
+    "message": "✅ Seed data created successfully",
+    "storeOwners": [
+        {
+            "email": "rajesh.owner@gmail.com",
+            "password": "Password@1"
+        },
+        {
+            "email": "anjali.owner@gmail.com",
+            "password": "Password@2"
+        },
+        {
+            "email": "vikram.owner@gmail.com",
+            "password": "Password@3"
+        },
+        {
+            "email": "priya.owner@gmail.com",
+            "password": "Password@4"
+        },
+        {
+            "email": "arjun.owner@gmail.com",
+            "password": "Password@5"
+        },
+        {
+            "email": "sunita.owner@gmail.com",
+            "password": "Password@6"
+        },
+        {
+            "email": "rohit.owner@gmail.com",
+            "password": "Password@7"
+        },
+        {
+            "email": "neha.owner@gmail.com",
+            "password": "Password@8"
+        },
+        {
+            "email": "sandeep.owner@gmail.com",
+            "password": "Password@9"
+        },
+        {
+            "email": "kavita.owner@gmail.com",
+            "password": "Password@10"
+        },
+        {
+            "email": "amitabh.owner@gmail.com",
+            "password": "Password@11"
+        },
+        {
+            "email": "meera.owner@gmail.com",
+            "password": "Password@13"
+        }
+    ],
+    "users": [
+        {
+            "email": "manish.user@gmail.com",
+            "password": "Password@1"
+        },
+        {
+            "email": "ritika.user@gmail.com",
+            "password": "Password@2"
+        },
+        {
+            "email": "harish.user@gmail.com",
+            "password": "Password@3"
+        },
+        {
+            "email": "sonia.user@gmail.com",
+            "password": "Password@4"
+        },
+        {
+            "email": "aakash.user@gmail.com",
+            "password": "Password@5"
+        },
+        {
+            "email": "deepika.user@gmail.com",
+            "password": "Password@6"
+        },
+        {
+            "email": "varun.user@gmail.com",
+            "password": "Password@7"
+        },
+        {
+            "email": "pooja.user@gmail.com",
+            "password": "Password@8"
+        },
+        {
+            "email": "rakesh.user@gmail.com",
+            "password": "Password@9"
+        },
+        {
+            "email": "shweta.user@gmail.com",
+            "password": "Password@10"
+        },
+        {
+            "email": "nikhil.user@gmail.com",
+            "password": "Password@11"
+        },
+        {
+            "email": "ananya.user@gmail.com",
+            "password": "Password@12"
+        }
+    ]
+}
+
+
+CREATE TABLE roles (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(50) UNIQUE NOT NULL CHECK (name IN ('admin', 'user', 'store_owner'))
+);
+
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(60) NOT NULL CHECK (char_length(name) >= 20 AND char_length(name) <= 60),
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL CHECK (char_length(password) BETWEEN 8 AND 16),
+    address VARCHAR(400),
+
+    role_id INT NOT NULL REFERENCES roles(id) ON DELETE CASCADE,
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW()
+);
+
+
+CREATE TABLE stores (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    address VARCHAR(400),
+    owner_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE ratings (
+    id SERIAL PRIMARY KEY,
+    user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    store_id INT NOT NULL REFERENCES stores(id) ON DELETE CASCADE,
+    rating INT NOT NULL CHECK (rating >= 1 AND rating <= 5),
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW(),
+    UNIQUE (user_id, store_id)
+);
+
+
+// email: "manish.user@gmail.com",
+    // password: "Password@1",
+    // role: "user",
+
+    // email: "rajesh.owner@gmail.com",
+    // password: "Password@1",
+    // role: "store_owner",
+
+    // email: "admin@example.com",
+    // password: "Admin@123",
+    // role: "admin",
+    
+
